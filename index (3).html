@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="theme-color" content="#05060f" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Our Little Universe — New Year 2027" />
+<title>كل سنة وإنتِ معايا يسمسومتي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=El+Messiri:wght@500;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="glow glow--gold" aria-hidden="true"></div>
+<div class="glow glow--blue" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button id="musicBtn" class="pill" type="button" aria-pressed="false" aria-label="تشغيل الأغنية">
+    <span class="pill__ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>
+    </span>
+    <span class="pill__label" id="musicLabel">شغّلي الأغنية</span>
+  </button>
+  <button id="sfxBtn" class="pill pill--icon" type="button" aria-pressed="true" aria-label="تشغيل المؤثرات الصوتية">
+    <span id="sfxIco" class="pill__ico" aria-hidden="true"></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ============ 1. شاشة البداية ============ -->
+  <section class="scene scene--opening" id="opening">
+    <div class="opening__inner">
+      <p class="kicker reveal" data-delay="0">Our Little Universe — New Year 2027</p>
+
+      <h1 class="title reveal" data-delay="1">
+        كل سنة وإنتِ معايا
+        <span class="title__name gold">يسمسومتي</span>
+      </h1>
+
+      <p class="lede reveal" data-delay="2">
+        فاضل شويّة على سنة جديدة… وحبيت أستقبلها بحاجة صغيرة معمولة مخصوص ليكي.
+      </p>
+
+      <div class="countdown reveal" data-delay="3" id="countdown" aria-live="off">
+        <div class="cd"><span class="cd__num" id="cdDays">—</span><span class="cd__lbl">يوم</span></div>
+        <div class="cd"><span class="cd__num" id="cdHours">—</span><span class="cd__lbl">ساعة</span></div>
+        <div class="cd"><span class="cd__num" id="cdMins">—</span><span class="cd__lbl">دقيقة</span></div>
+        <div class="cd"><span class="cd__num" id="cdSecs">—</span><span class="cd__lbl">ثانية</span></div>
+      </div>
+
+      <button class="cta reveal" data-delay="4" id="startBtn" type="button">
+        <span>Start Our Journey</span>
+      </button>
+
+      <p class="hint reveal" data-delay="5" id="resumeHint" hidden></p>
+    </div>
+
+  </section>
+
+  <!-- ============ الرحلة ============ -->
+  <div class="journey" id="journey" hidden>
+
+    <!-- 2. الهدايا -->
+    <section class="chapter" id="gifts" data-chapter="gifts">
+      <header class="chapter__head">
+        <span class="chapter__no">01</span>
+        <h2 class="chapter__title">تلات هدايا صغيرة</h2>
+        <p class="chapter__sub">كل صندوق فيه حاجة جوا. دوسي عليه، وافتحيه واحدة واحدة.</p>
+      </header>
+
+      <div class="gifts">
+
+        <article class="gift" data-gift="star">
+          <button class="gift__btn" type="button" aria-label="افتحي صندوق النجمة">
+            <span class="gift__stage">
+              <span class="gift__glow"></span>
+              <span class="gift__box">
+                <span class="gift__body"><span class="gift__ribbon"></span></span>
+                <span class="gift__lid"><span class="gift__bow"></span></span>
+              </span>
+            </span>
+            <span class="gift__name">صندوق النجمة</span>
+            <span class="gift__state" data-state>مقفول</span>
+          </button>
+        </article>
+
+        <article class="gift" data-gift="story">
+          <button class="gift__btn" type="button" aria-label="افتحي صندوق الحكاية">
+            <span class="gift__stage">
+              <span class="gift__glow"></span>
+              <span class="gift__box">
+                <span class="gift__body"><span class="gift__ribbon"></span></span>
+                <span class="gift__lid"><span class="gift__bow"></span></span>
+              </span>
+            </span>
+            <span class="gift__name">صندوق الحكاية</span>
+            <span class="gift__state" data-state>مقفول</span>
+          </button>
+        </article>
+
+        <article class="gift" data-gift="promise">
+          <button class="gift__btn" type="button" aria-label="افتحي صندوق الوعد">
+            <span class="gift__stage">
+              <span class="gift__glow"></span>
+              <span class="gift__box">
+                <span class="gift__body"><span class="gift__ribbon"></span></span>
+                <span class="gift__lid"><span class="gift__bow"></span></span>
+              </span>
+            </span>
+            <span class="gift__name">صندوق الوعد</span>
+            <span class="gift__state" data-state>مقفول</span>
+          </button>
+        </article>
+
+      </div>
+
+      <p class="chapter__foot" id="giftsFoot">فتحتي <b>0</b> من ٣</p>
+    </section>
+
+    <!-- 3. اللعبة -->
+    <section class="chapter" id="quiz" data-chapter="quiz">
+      <header class="chapter__head">
+        <span class="chapter__no">02</span>
+        <h2 class="chapter__title">لعبة صغيرة</h2>
+        <p class="chapter__sub">٥ أسئلة، مفيش إجابة غلط. وفي الآخر حاجة مستنياكي.</p>
+      </header>
+
+      <div class="quiz card" id="quizCard">
+        <div class="quiz__progress" aria-hidden="true"><span id="quizBar"></span></div>
+        <p class="quiz__step" id="quizStep">سؤال ١ من ٥</p>
+        <h3 class="quiz__q" id="quizQuestion">…</h3>
+        <div class="quiz__opts" id="quizOptions"></div>
+        <p class="quiz__note" id="quizNote" hidden></p>
+        <div class="quiz__result" id="quizResult" hidden>
+          <p class="quiz__rtitle gold" id="quizResultTitle"></p>
+          <p class="quiz__rtext" id="quizResultText"></p>
+          <p class="quiz__rsign">— عمورك</p>
+          <button class="cta cta--sm" id="quizToLetter" type="button">افتحي الرسالة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. الرسالة -->
+    <section class="chapter" id="letter" data-chapter="letter">
+      <header class="chapter__head">
+        <span class="chapter__no">03</span>
+        <h2 class="chapter__title">الرسالة السرية</h2>
+        <p class="chapter__sub">الظرف ده مقفول من ٨ نوفمبر. دوسي عليه عشان يفتح.</p>
+      </header>
+
+      <div class="envelope-wrap">
+        <button class="envelope" id="envelope" type="button" aria-label="افتحي الظرف">
+          <span class="envelope__back"></span>
+          <span class="envelope__letter" id="envLetter">
+            <span class="env__preview">رسالة لسمسومتي</span>
+          </span>
+          <span class="envelope__front"></span>
+          <span class="envelope__flap"></span>
+          <span class="envelope__seal" aria-hidden="true">ع</span>
+        </button>
+        <p class="envelope__hint" id="envHint">دوسي على الظرف</p>
+      </div>
+
+      <div class="letter" id="letterPanel" hidden>
+        <div class="letter__paper">
+          <p class="letter__meta" id="letterMeta">إلى: سمسومتي</p>
+          <div class="letter__body" id="letterBody" aria-live="polite"></div>
+          <div class="letter__sign" id="letterSign" hidden>
+            <span class="letter__from">من: <b>عمورك</b></span>
+          </div>
+        </div>
+
+        <div class="letter__tools" id="letterTools">
+          <button class="pill pill--soft" id="skipTyping" type="button">وريني الرسالة كلها</button>
+        </div>
+
+        <div class="sign-box" id="signBox" hidden>
+          <label class="sign-box__lbl" for="nameInput">اكتبي اسمك، والرسالة تبقى باسمك إنتِ</label>
+          <div class="sign-box__row">
+            <input id="nameInput" class="sign-box__input" type="text" maxlength="24" value="سمسومتي" autocomplete="off" />
+            <button class="cta cta--sm" id="signBtn" type="button">اختمي الرسالة</button>
+          </div>
+          <p class="sign-box__note" id="signNote" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. باب المفاجأة -->
+    <section class="chapter chapter--final" id="finalTeaser" data-chapter="final">
+      <div class="teaser card" id="teaserCard">
+        <p class="teaser__k">آخر حاجة</p>
+        <h2 class="chapter__title">فاضل حاجة واحدة</h2>
+        <p class="chapter__sub" id="teaserText">كمّلي التلاتة الأول: الهدايا، اللعبة، والرسالة.</p>
+        <ul class="teaser__list" id="teaserList">
+          <li data-need="gifts"><span class="tick" aria-hidden="true">○</span> الهدايا</li>
+          <li data-need="quiz"><span class="tick" aria-hidden="true">○</span> اللعبة</li>
+          <li data-need="letter"><span class="tick" aria-hidden="true">○</span> الرسالة</li>
+        </ul>
+        <button class="cta" id="finaleBtn" type="button" disabled>المفاجأة</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>معمول لسمسومتي — من عمورك</p>
+    </footer>
+  </div>
+</main>
+
+<!-- ============ مودال الهدية ============ -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__scrim" id="sheetScrim"></div>
+  <div class="sheet__panel card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet__close" id="sheetClose" type="button" aria-label="اقفلي">✕</button>
+    <div class="sheet__body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- ============ المفاجأة الأخيرة ============ -->
+<div class="finale" id="finale" hidden>
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div class="finale__inner">
+    <p class="finale__line" id="finaleLine">
+      سنة جديدة، وأمنيات جديدة، وحكاية أتمنى تفضل مليانة لحظات جميلة.
+    </p>
+    <h2 class="finale__name gold" id="finaleName">سمسومتي</h2>
+    <p class="finale__sub">كل سنة وإنتِ معايا… وكل سنة وأنا بحبك أكتر.</p>
+    <button class="pill pill--soft" id="finaleClose" type="button">رجوع للرحلة</button>
+  </div>
+</div>
+
+<noscript>
+  <p style="color:#fff;text-align:center;padding:24px">الموقع ده محتاج JavaScript شغال عشان يفتح.</p>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
