@@ -176,10 +176,6 @@ window.__oluBoot = function () {
   })();
 
   /* ---------- 9. الصوت ---------- */
-  // ربط بين زرار الموسيقى اللي فوق وزراير الأغاني: صوت واحد بس في نفس الوقت
-  var pauseHeaderMusic = function () {};
-  var stopSongButtons = function () {};
-
   var Audio2 = (function () {
     var ctxA = null;
     var song = null;
@@ -271,7 +267,6 @@ window.__oluBoot = function () {
         Audio2.pauseSong();
         state.music = false;
       } else {
-        stopSongButtons();
         Audio2.playSong();
         state.music = true;
         Audio2.sparkle();
@@ -288,103 +283,7 @@ window.__oluBoot = function () {
     // الموسيقى ما بتشتغلش لوحدها أبداً: لو كانت شغالة قبل كده، الزرار يبدأ من "شغّلي"
     if (state.music) { state.music = false; save(); }
 
-    // زراير الأغاني بتقف لما الموسيقى اللي فوق تشتغل
-    pauseHeaderMusic = function () {
-      if (!state.music) return;
-      Audio2.pauseSong();
-      state.music = false;
-      save();
-      paintMusic();
-    };
-
     paintMusic(); paintSfx();
-  })();
-
-  /* ---------- 10. الأغاني بزرار ---------- */
-  (function songsUI() {
-    var list = $('#songList');
-    if (!list) return;
-    var btns = $$('.song', list);
-    var current = null;
-
-    function bar(btn) { return $('.song__bar > i', btn); }
-
-    function paint() {
-      btns.forEach(function (b) {
-        var on = !!current && current.btn === b;
-        b.classList.toggle('is-playing', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        var st = $('[data-state]', b);
-        if (st) st.textContent = on ? 'وقفي' : 'شغّلي';
-      });
-    }
-
-    function stop() {
-      if (!current) return;
-      var a = current.audio;
-      try { a.pause(); } catch (e) {}
-      var start = Number(current.btn.getAttribute('data-start')) || 0;
-      try { a.currentTime = start; } catch (e) {}
-      var f = bar(current.btn);
-      if (f) f.style.width = '0%';
-      current = null;
-      paint();
-    }
-    stopSongButtons = stop;
-
-    function seekAndPlay(a, sec) {
-      var apply = function () {
-        if (Math.abs(a.currentTime - sec) > 1.2) { try { a.currentTime = sec; } catch (e) {} }
-      };
-      // التشغيل في نفس اللمسة عشان المتصفح يسمح بالصوت
-      var p = a.play();
-      if (p && p.catch) p.catch(function () {});
-      if (a.readyState >= 1) apply();
-      else a.addEventListener('loadedmetadata', apply, { once: true });
-      // وبعض المتصفحات بتبدأ من أول الأغنية بعد ما تحمّل، فبنظبط الثانية تاني
-      a.addEventListener('playing', function once() {
-        a.removeEventListener('playing', once);
-        apply();
-      });
-    }
-
-    btns.forEach(function (btn) {
-      var audio = null;
-
-      btn.addEventListener('click', function () {
-        if (current && current.btn === btn) { stop(); return; }
-        stop();
-        pauseHeaderMusic();
-
-        var sec = Number(btn.getAttribute('data-start')) || 0;
-
-        if (!audio) {
-          audio = new window.Audio(btn.getAttribute('data-song'));
-          audio.preload = 'none';
-          audio.style.display = 'none';
-          document.body.appendChild(audio);
-          audio.addEventListener('timeupdate', function () {
-            if (!current || current.audio !== audio) return;
-            var f = bar(btn);
-            if (f && audio.duration) f.style.width = Math.min(100, (audio.currentTime / audio.duration) * 100) + '%';
-          });
-          audio.addEventListener('ended', function () {
-            if (current && current.audio === audio) stop();
-          });
-          audio.addEventListener('error', function () {
-            var st = $('[data-state]', btn);
-            if (st) st.textContent = 'مش شغالة';
-          });
-        }
-
-        current = { btn: btn, audio: audio };
-        paint();
-        seekAndPlay(audio, sec);
-        Audio2.sparkle();
-      });
-    });
-
-    paint();
   })();
 
   /* ---------- 4. بداية الرحلة ---------- */
